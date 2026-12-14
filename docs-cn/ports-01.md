@@ -1,4 +1,4 @@
-# ComfyUI-FreeMemory · 接线图册
+# FreeMemory · 接线图册
 
 [返回节点索引](../README.md#catalog)
 
@@ -16,15 +16,7 @@
 
 工作流标识 `FreeMemoryCLIP`　·　菜单 `Memory Management`
 
-```mermaid
-flowchart LR
-    N["Free Memory (CLIP)"]
-    A["clip · CLIP<br/>aggressive · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["CLIP"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Free Memory (CLIP) · 接线图](art/node-001.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -38,15 +30,7 @@ flowchart LR
 
 工作流标识 `FreeMemoryImage`　·　菜单 `Memory Management`
 
-```mermaid
-flowchart LR
-    N["Free Memory (Image)"]
-    A["image · IMAGE<br/>aggressive · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Free Memory (Image) · 接线图](art/node-002.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -60,15 +44,7 @@ flowchart LR
 
 工作流标识 `FreeMemoryLatent`　·　菜单 `Memory Management`
 
-```mermaid
-flowchart LR
-    N["Free Memory (Latent)"]
-    A["latent · LATENT<br/>aggressive · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Free Memory (Latent) · 接线图](art/node-003.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -82,15 +58,7 @@ flowchart LR
 
 工作流标识 `FreeMemoryModel`　·　菜单 `Memory Management`
 
-```mermaid
-flowchart LR
-    N["Free Memory (Model)"]
-    A["model · MODEL<br/>aggressive · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Free Memory (Model) · 接线图](art/node-004.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -104,15 +72,7 @@ flowchart LR
 
 工作流标识 `FreeMemoryString`　·　菜单 `Memory Management`
 
-```mermaid
-flowchart LR
-    N["Free Memory (String)"]
-    A["string · STRING<br/>aggressive · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Free Memory (String) · 接线图](art/node-005.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
