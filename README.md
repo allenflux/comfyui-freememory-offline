@@ -1,48 +1,74 @@
-<h1 align="center"><img width="100%" src="docs-cn/art/header.svg" alt="FreeMemory · 在工作流的指定阶段清理内存"></h1>
+# FreeMemory
 
-<p align="center"><a href="#catalog"><img src="docs-cn/art/catalog.svg" alt="节点索引" width="144"></a>　<a href="#install"><img src="docs-cn/art/setup.svg" alt="安装指南" width="144"></a>　<a href="https://github.com/allenflux/comfyui-workflow-checks/blob/main/workflows/178-freememory-image.json"><img src="docs-cn/art/example.svg" alt="示例工作流" width="144"></a></p>
+简体中文 · [English](README.en.md)
 
-在工作流的指定位置触发内存清理，并将模型、CLIP、图像、潜变量或字符串继续传给下游。可放在两个高内存阶段之间，按需要调整清理力度。
+## 简介
 
-## 使用示例
+在工作流的指定位置触发内存清理，并将模型、CLIP、图像、潜变量或字符串继续传给下游。
 
-![接入前段图像 → 设置内存清理力度 → 执行清理并传递图像 → 继续后续处理](docs-cn/art/workflow.svg)
+**主要功能**
+
+- 在工作流中指定清理内存的位置
+- 通过 `aggressive` 切换清理力度
+- 支持透传图像、模型、CLIP、潜变量和字符串
+
+<a name="catalog"></a>
+
+[查看全部 5 个节点及接线图](docs-cn/nodes.md)
+
+## 示例
+
+<details>
+<summary>在图像处理阶段之间清理内存</summary>
+
+将清理节点接在两个内存占用较高的阶段之间，选择与输入数据匹配的类型。处理图像时，可以直接将清理后的输出继续传给下游。
+
+相关节点　[Free Memory (Image)](docs-cn/ports-01.md#node-2)
+
+![在图像处理阶段之间清理内存](docs-cn/art/workflow.svg)
+
+![Free Memory (Image) 接线图](docs-cn/art/node-002.svg)
+
+</details>
+
+<details>
+<summary>常规清理后传递图像</summary>
+
+将 `aggressive` 设为 `false`，用常规模式清理内存后将图像传给预览。
+
+示例节点　[Free Memory (Image)](docs-cn/ports-01.md#node-2)
+
+![常规清理后传递图像](docs-cn/art/node-002.svg)
+
+</details>
+
+## ComfyUI 工作流
+
+此示例会改变显存或模型加载状态，建议在空闲实例中运行。
+
+[常规清理后传递图像 · API JSON](https://github.com/allenflux/comfyui-workflow-checks/blob/main/workflows/178-freememory-image.json)
+
+预览图尺寸应为 `96 × 64` 像素。
 
 <a name="install"></a>
 
-## 安装与定位
+## 安装
 
-接口参考版本 **1.0.5**　·　**5** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
-
-配置好对应的 Registry 后，执行以下命令。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+先安装 [ComfyUI](https://github.com/Comfy-Org/ComfyUI) 和 `comfy-cli`，将 CLI 指向提供此版本的 Registry。
 
 ```bash
 comfy node install comfyui-freememory-offline@1.0.5 --mode local --no-deps --exit-on-fail
 ```
 
-重启 ComfyUI 后，在画布上双击并搜索 **Free Memory (CLIP)**。导入 API 工作流时，用下表中的 `class_type` 核对节点标识。
+`--no-deps` 会跳过依赖安装，运行时使用镜像和包中已有的依赖。重启 ComfyUI 后，双击画布搜索 `Free Memory (Image)`。
 
-<a name="catalog"></a>
+参考环境为 Linux x86_64、Python 3.12 和 ComfyUI 0.48.1。
 
-## 节点索引
+---
 
-点击节点名查看接线图。实线表示必填输入或输出，虚线表示可选输入。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
-
-| 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
-|:---|:---|---:|:---|
-| [Free Memory (CLIP)](docs-cn/ports-01.md#node-1) | `FreeMemoryCLIP` | 2 / 0 | `CLIP` |
-| [Free Memory (Image)](docs-cn/ports-01.md#node-2) | `FreeMemoryImage` | 2 / 0 | `IMAGE` |
-| [Free Memory (Latent)](docs-cn/ports-01.md#node-3) | `FreeMemoryLatent` | 2 / 0 | `LATENT` |
-| [Free Memory (Model)](docs-cn/ports-01.md#node-4) | `FreeMemoryModel` | 2 / 0 | `MODEL` |
-| [Free Memory (String)](docs-cn/ports-01.md#node-5) | `FreeMemoryString` | 2 / 0 | `STRING` |
-
-## 参考资料
-
-[打包说明](PACKAGING.md)　 / 　[许可协议](LICENSE)　 / 　[原版说明](#original)
+[打包说明](PACKAGING.md) · [许可协议](LICENSE)
 
 <a name="original"></a>
-
-## 原版说明
 
 <details>
 <summary>展开查看原有文档、来源与版本说明</summary>
